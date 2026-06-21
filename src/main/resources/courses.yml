@@ -1,0 +1,65 @@
+# =========================================================
+#                  DailyParkour Courses
+# =========================================================
+# Each entry here is one playable daily challenge.
+#
+# IMPORTANT:
+# World MUST be loaded on server start.
+# If the world is missing → players cannot join.
+# =========================================================
+
+courses:
+
+  # -------------------------------------------------------
+  # FORMAT EXPLANATION
+  # -------------------------------------------------------
+  # id: (name of course)
+  # type: PARKOUR or DROPPER
+  # world: world name
+  # start: player spawn location
+  # finish: pressure plate location
+  #
+  # Parkour ONLY:
+  # checkpoints: optional
+  #
+  # Dropper ONLY:
+  # attempts: optional (overrides config default)
+  #
+  # Optional:
+  # seasons: ["halloween","christmas"]
+  # -------------------------------------------------------
+
+
+
+  parkour_1:
+    type: PARKOUR
+    world: world
+
+    # spawn location (yaw/pitch optional)
+    start: "0.5,80,0.5,0,0"
+
+    # checkpoints (pressure plates)
+    checkpoints:
+      - "10,80,0"
+      - "20,80,0"
+
+    # finish pressure plate
+    finish: "30,80,0"
+
+
+
+  dropper_1:
+    type: DROPPER
+    world: world
+
+    start: "100.5,120,100.5,0,0"
+
+    # finish plate is optional for droppers — finishY below is preferred
+    finish: "100,60,100"
+
+    # Y level at which touching water counts as a win.
+    # Leave this out (or don't set it) to accept water at any Y level.
+    finishY: 60
+
+    # overrides defaultAttempts in config
+    attempts: 5

@@ -1,0 +1,49 @@
+name: DailyParkour
+version: '1.0'
+main: com.jack.dailyParkour.DailyParkourPlugin
+api-version: '1.21'
+author: Duck
+
+# Soft dependencies (plugin will still run without them)
+softdepend:
+  - FancyHolograms
+  - PlaceholderAPI
+
+
+
+# =========================================================
+# COMMANDS
+# =========================================================
+commands:
+
+  dailyparkour:
+    usage: /dailyparkour join
+    description: Join today's parkour
+
+  dailydropper:
+    usage: /dailydropper join
+    description: Join today's dropper
+
+  daily:
+    usage: /daily
+    description: Opens the daily menu or shows leaderboard
+
+  dailyadmin:
+    usage: /dailyadmin <...>
+    description: Course editor
+    permission: dailyparkour.admin
+
+
+
+# =========================================================
+# PERMISSIONS
+# =========================================================
+permissions:
+
+  # Allows player to play dailies
+  dailyparkour.use:
+    default: true
+
+  # Allows course editing and admin commands
+  dailyparkour.admin:
+    default: op

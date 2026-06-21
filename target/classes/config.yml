@@ -1,0 +1,412 @@
+# =========================================================
+#                 DailyParkour Configuration
+# =========================================================
+# This file controls how daily challenges behave on your server.
+# Nothing here requires a restart — /daily reload will apply changes.
+# =========================================================
+
+
+
+# ---------------------------------------------------------
+# DAILY RESET SETTINGS
+# ---------------------------------------------------------
+# The daily challenges reset once per day based on this time.
+# IMPORTANT:
+# The timezone MUST be a valid Java timezone.
+# List: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+# Example: Europe/London, America/New_York, UTC
+# ---------------------------------------------------------
+reset:
+  timezone: "Europe/London"
+
+  # Time the new daily generates (24 hour format HH:MM)
+  # Example:
+  # 04:00 = 4am
+  # 00:00 = midnight
+  time: "04:00"
+
+
+
+# ---------------------------------------------------------
+# PARKOUR SETTINGS
+# ---------------------------------------------------------
+parkour:
+
+  # If player falls BELOW this Y level they fail
+  # (Used for void / falling parkours)
+  # Example:
+  # If your map is at Y 100, set maybe 70
+  failY: 20
+
+
+
+# ---------------------------------------------------------
+# DROPPER SETTINGS
+# ---------------------------------------------------------
+# Default attempts if a dropper course does not define its own.
+# Individual droppers can override this in courses.yml
+# ---------------------------------------------------------
+dropper:
+  defaultAttempts: 5
+
+
+
+# ---------------------------------------------------------
+# HUB TELEPORT LOCATION
+# ---------------------------------------------------------
+# Where players go when:
+# - They finish
+# - They leave
+# - They run out of attempts
+# - They disconnect mid run
+# ---------------------------------------------------------
+hub:
+  enabled: true
+  world: "world"
+  x: 0.5
+  y: 80
+  z: 0.5
+  yaw: 0
+  pitch: 0
+
+
+
+# =========================================================
+# CHAT MESSAGES
+# =========================================================
+# All text the plugin sends to players is here.
+# Supports & color codes.  Use {placeholder} for dynamic values.
+# =========================================================
+messages:
+  prefix: "&8[&b&l★ Daily&8]&r "
+
+  # ── General ──────────────────────────────────────────────────────────────────
+  no-permission:     "&c✖ &7You don't have permission."
+  db-error:          "&c✖ &7Database error. Contact an admin."
+  already-in-run:    "&e⚠ &7Already in a daily run. &f/daily leave &7to exit."
+  not-in-run:        "&7You're not currently in a daily run."
+  left-run:          "&a✔ &7You've left the run."
+  daily-usage:       "&7Use &b/dailyparkour join &7or &3/dailydropper join &7to play."
+  unknown-subcommand: "&7Unknown command. Try &f/daily leave&7."
+
+  # ── Parkour ──────────────────────────────────────────────────────────────────
+  parkour-usage:             "&7Use &b/dailyparkour join &7to start today's parkour."
+  parkour-already-completed: "&a✔ &7You've already completed today's &bParkour&7! Check back tomorrow."
+  parkour-no-courses:        "&c✖ &7No parkour courses configured."
+  parkour-started:           "&a✔ &7Parkour started! &8Course: &f{course}"
+
+  # ── Dropper ──────────────────────────────────────────────────────────────────
+  dropper-usage:             "&7Use &3/dailydropper join &7to start today's dropper."
+  dropper-already-completed: "&a✔ &7You've already completed today's &3Dropper&7! Check back tomorrow."
+  dropper-no-courses:        "&c✖ &7No dropper courses configured."
+  dropper-started:           "&a✔ &7Dropper started! &8Course: &f{course} &8| &7Attempts: &e{max}"
+
+  # ── In-run events ─────────────────────────────────────────────────────────────
+  checkpoint-actionbar:  "&a&l✔ &7Checkpoint &f{current} &7/ &f{total} &areached!"
+  run-already-completed: "&7You've already completed today's &f{mode}&7."
+  completed:             "&a✔ &7Completed in &f{time}&7! Great run!"
+  db-error-save:         "&c✖ &7Database error saving your run. Contact an admin."
+
+  # ── Fail / Death ──────────────────────────────────────────────────────────────
+  dropper-out-of-attempts:    "&c✖ &7Out of attempts! Better luck tomorrow."
+  dropper-attempts-remaining: "&c✖ &7Attempts remaining: &e{left} &8/ &e{max}"
+  parkour-falls:              "&c✖ &7Falls: &e{falls}"
+  parkour-fail-actionbar:     "&c✗ &7Failed &8| &7Falls: &e{falls}"
+
+  # ── Restrictions ──────────────────────────────────────────────────────────────
+  block-break-denied: "&c✖ &7Block breaking is disabled during the challenge."
+  block-place-denied: "&c✖ &7Block placing is disabled during the challenge."
+  command-restricted: "&c✖ &7Commands restricted during the challenge. &f/daily leave &7to exit."
+
+  # ── Leaderboard ───────────────────────────────────────────────────────────────
+  leaderboard-header:         "&8▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"
+  leaderboard-title-parkour:  "   &b&l★ PARKOUR  &7— Today's Top 10"
+  leaderboard-title-dropper:  "   &3&l★ DROPPER  &7— Today's Top 10"
+  leaderboard-empty:          "  &7No completions yet today — &fbe the first&7!"
+  leaderboard-error:          "&c✖ &7Failed to load leaderboard."
+  leaderboard-rank:           "&7{rank}&8."
+  leaderboard-entry:          "  {medal} &f{name} &8— &a{time}"
+  leaderboard-entry-dropper:  "  {medal} &f{name} &8— &a{time} &8({fails} &7fails&8)"
+  leaderboard-medals:
+    - "&6&l①"
+    - "&f&l②"
+    - "&c&l③"
+
+  # ── Admin ─────────────────────────────────────────────────────────────────────
+  admin:
+    no-permission: "&c✖ &7You don't have permission."
+    not-editing:   "&c✖ &7You're not editing a course. Use &b/dailyadmin create&7."
+
+    help:
+      - "&8▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"
+      - "   &b&l★ &7Daily Admin &8— Commands"
+      - "&8▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"
+      - "  &b/dailyadmin create &f<&7parkour&8|&7dropper&f> &f<&7id&f>"
+      - "  &b/dailyadmin edit &f<&7id&f>"
+      - "  &b/dailyadmin setstart &8/ &b/dailyadmin setfinish"
+      - "  &b/dailyadmin addcheckpoint &8/ &b/dailyadmin clearchk"
+      - "  &b/dailyadmin setattempts &f<&7n&f>  &8— &7dropper only"
+      - "  &b/dailyadmin setfaily &f<&7y&f>     &8— &7parkour fail-Y"
+      - "  &b/dailyadmin setfinishy &f<&7y&f>   &8— &7dropper win-Y"
+      - "  &b/dailyadmin save &8/ &b/dailyadmin cancel"
+      - "  &b/dailyadmin setholopos &f<&7parkour&8|&7dropper&f>"
+      - "  &b/dailyadmin reload"
+      - "  &b/dailyadmin clear &f<&7player&8|&7me&f> &8[&7mode&8]"
+      - "&8▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"
+
+    create-usage:   "&7Usage: &b/dailyadmin create &f<&7parkour&8|&7dropper&f> &f<&7id&f>"
+    create-started: "&a✔ &7Creating &f{id} &8({mode})&7. Set your points then save."
+
+    edit-usage:     "&7Usage: &b/dailyadmin edit &f<&7id&f>"
+    edit-not-found: "&c✖ &7No course found: &f{id}"
+    edit-started:   "&a✔ &7Editing &f{id} &8({mode})&7. Make your changes then save."
+    edit-hint:      "&7Use &b/dailyadmin save &7to apply, or &b/dailyadmin cancel &7to discard."
+
+    reload: "&a✔ &7Config reloaded."
+
+    clearchk:            "&a✔ &7All checkpoints cleared."
+    clearchk-not-parkour: "&c✖ &7Dropper courses don't use checkpoints."
+
+    setstart:  "&a✔ &7Start location set."
+    setfinish: "&a✔ &7Finish location set."
+
+    addcheckpoint:            "&a✔ &7Checkpoint added &8(&f{count} &7total&8)"
+    addcheckpoint-not-parkour: "&c✖ &7Dropper courses don't use checkpoints."
+
+    setattempts:            "&a✔ &7Max dropper attempts: &f{attempts}"
+    setattempts-usage:      "&7Usage: &b/dailyadmin setattempts &f<&7n&f>"
+    setattempts-not-dropper: "&c✖ &7Only dropper courses use attempts."
+    setattempts-invalid:    "&c✖ &7Attempts must be a valid integer."
+
+    setfaily:            "&a✔ &7Parkour failY set to &f{y}&7."
+    setfaily-usage:      "&7Usage: &b/dailyadmin setfaily &f<&7y&f>"
+    setfaily-not-parkour: "&c✖ &7Only parkour courses use failY."
+    setfaily-invalid:    "&c✖ &7Y must be a valid integer."
+
+    setfinishy:            "&a✔ &7Dropper finishY: &f{y}&7. Water at Y &8≤ &f{y} &7counts as a win."
+    setfinishy-usage:      "&7Usage: &b/dailyadmin setfinishy &f<&7y&f>"
+    setfinishy-not-dropper: "&c✖ &7Only dropper courses use finishY."
+    setfinishy-invalid:    "&c✖ &7Y must be a valid integer."
+
+    save:          "&a✔ &7Course &f{id} &7saved!"
+    save-faily:    "  &8└ &7failY: &f{y}"
+    save-finishy:  "  &8└ &7finishY: &f{y}"
+    save-attempts: "  &8└ &7attempts: &f{attempts}"
+
+    cancel: "&c✖ &7Editor cancelled."
+
+    setholopos:       "&a✔ &7Hologram position updated."
+    setholopos-usage: "&7Usage: &b/dailyadmin setholopos &f<&7parkour&8|&7dropper&f>"
+
+    clear-usage:           "&7Usage: &b/dailyadmin clear &f<&7player&8|&7me&f> &8[&7mode&8]"
+    clear-unknown-player:  "&c✖ &7Unknown player: &f{player}"
+    clear-unknown-mode:    "&c✖ &7Unknown mode: &f{mode}&7. Use &fparkour &7or &fdropper&7."
+    clear-success:         "&a✔ &7Cleared &f{player} &8({mode}) &7for &f{date}&7. Rows: &e{rows}"
+    clear-db-error:        "&c✖ &7Database error while clearing player."
+    clear-target-notified: "&e⚠ &7Your daily progress was cleared by an admin."
+
+
+
+# =========================================================
+# TITLE SCREENS
+# =========================================================
+# Large on-screen text shown at key moments.
+# Supports & color codes and {placeholders}.
+# Times are in ticks (20 ticks = 1 second).
+# Set title or subtitle to "" to hide it.
+# =========================================================
+titles:
+
+  parkour-start:
+    title:    "&a&lDAILY PARKOUR"
+    subtitle: "&7Course: &f{course}"
+    fade-in:  10
+    stay:     50
+    fade-out: 15
+
+  dropper-start:
+    title:    "&b&lDAILY DROPPER"
+    subtitle: "&7Course: &f{course}  &8| &7Attempts: &e{max}"
+    fade-in:  10
+    stay:     50
+    fade-out: 15
+
+  completed:
+    title:    "&a&l✔ COMPLETED!"
+    subtitle: "&7Time: &f{time}"
+    fade-in:  10
+    stay:     70
+    fade-out: 20
+
+  # Dropper: died with no attempts left
+  dropper-death-out:
+    title:    "&c&lFAILED!"
+    subtitle: "&7Out of attempts!"
+    fade-in:  5
+    stay:     50
+    fade-out: 15
+
+  # Dropper: died but still has attempts
+  dropper-death-attempts:
+    title:    "&c&lFAILED!"
+    subtitle: "&7Attempts left: &e{left} &8/ &e{max}"
+    fade-in:  5
+    stay:     40
+    fade-out: 10
+
+  # Dropper: hit a block and ran out of attempts (no death)
+  dropper-out:
+    title:    "&c&lFAILED!"
+    subtitle: "&7Out of attempts — game over!"
+    fade-in:  5
+    stay:     50
+    fade-out: 15
+
+  # Dropper: hit a block, still has attempts remaining
+  dropper-missed:
+    title:    "&c&lMISSED!"
+    subtitle: "&7Attempts left: &e{left} &8/ &e{max}"
+    fade-in:  5
+    stay:     40
+    fade-out: 10
+
+
+
+# ---------------------------------------------------------
+# REWARDS
+# ---------------------------------------------------------
+# Commands executed by console when player completes a daily.
+# DO NOT include a slash.
+# %player% = player name
+#
+# Works with:
+# Vault economy
+# LuckPerms
+# crate plugins
+# anything command based
+# ---------------------------------------------------------
+rewards:
+  parkour:
+    - "eco give %player% 500"
+
+  dropper:
+    - "eco give %player% 700"
+
+
+
+# ---------------------------------------------------------
+# BOSSBAR
+# ---------------------------------------------------------
+# Shows attempts / fails at top of screen
+# ---------------------------------------------------------
+bossbar:
+  enabled: true
+
+
+
+# =========================================================
+# IN-RUN RESTRICTIONS
+# =========================================================
+# Prevents players cheating the daily challenge
+# (breaking blocks, PvP, etc)
+# =========================================================
+restrictions:
+
+  enabled: true
+
+  # Block breaking while in a daily
+  blockBreak: true
+
+  # Block placing
+  blockPlace: true
+
+  # Interactions (buttons, chests, levers)
+  # false = allowed
+  # true = blocked
+  interact: false
+
+  # Dropping items
+  dropItems: true
+
+  # Picking up items
+  pickupItems: true
+
+  # Prevent attacking mobs/players
+  damageEntities: true
+
+  # Prevent other players killing runner
+  takeDamageFromPlayers: true
+
+
+
+  # -------------------------------------------------------
+  # COMMAND WHITELIST
+  # -------------------------------------------------------
+  # Only these commands allowed during a run.
+  # Everything else blocked.
+  # -------------------------------------------------------
+  commandBlock:
+    enabled: true
+    allowed:
+      - "/daily"
+      - "/daily leave"
+      - "/msg"
+      - "/r"
+      - "/tell"
+      - "/help"
+
+
+
+# =========================================================
+# SEASONS SYSTEM
+# =========================================================
+# Lets you run seasonal maps (Halloween, Christmas etc)
+#
+# Example course:
+# seasons: ["halloween"]
+#
+# To activate:
+# active: "halloween"
+# =========================================================
+seasons:
+
+  # "all" = every course allowed
+  # or set to: halloween, christmas, summer, etc
+  active: "all"
+
+  # If true, maps without a seasons entry always appear
+  allowUnseasoned: true
+
+
+
+# =========================================================
+# HOLOGRAM LEADERBOARDS (FancyHolograms required)
+# =========================================================
+holograms:
+  enabled: true
+
+  # How often the leaderboard updates (seconds)
+  updateSeconds: 10
+
+  parkour:
+    name: "daily_parkour_top"
+    world: "world"
+    x: 0.5
+    y: 82
+    z: 2.5
+
+  dropper:
+    name: "daily_dropper_top"
+    world: "world"
+    x: 0.5
+    y: 82
+    z: -1.5
+
+
+
+# =========================================================
+# GUI MENU
+# =========================================================
+gui:
+  enabled: true
+  title: "&b&lDaily Challenges"

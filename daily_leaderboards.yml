@@ -1,0 +1,137 @@
+# =========================================================
+#  Daily Parkour & Dropper — FancyHolograms Leaderboards
+# =========================================================
+#
+#  SETUP:
+#    Copy the contents of this file into your
+#    plugins/FancyHolograms/holograms.yml
+#    (or drop it as a separate file if your FancyHolograms
+#     version supports per-file loading).
+#
+#  PLACEHOLDERS (from the DailyParkour PlaceholderAPI expansion):
+#    %dailyparkour_top_name_PARKOUR_1%   → name of #1 parkour player today
+#    %dailyparkour_top_time_PARKOUR_1%   → their time  (e.g. 42.35s)
+#    %dailyparkour_top_name_DROPPER_1%   → name of #1 dropper player today
+#    %dailyparkour_top_time_DROPPER_1%   → their time
+#    %dailyparkour_top_fails_DROPPER_1%  → their fail count
+#    %dailyparkour_my_time_PARKOUR%      → viewer's own time (or ---)
+#    %dailyparkour_my_position_PARKOUR%  → viewer's rank today (or ---)
+#    %dailyparkour_reset_time%           → time until next daily reset
+#
+#  POSITION:
+#    Change the x/y/z/world values below to place the
+#    holograms wherever you like on your server.
+#    Use /dailyadmin setholopos parkour (or dropper) to set
+#    the position in-game via the plugin instead.
+#
+#  UPDATE INTERVAL:
+#    update_text_interval: 200  →  refreshes every 200 ticks (10 s).
+#    The DailyParkour PAPI expansion also caches data for 30 s,
+#    so effective refresh is ~30 s regardless.
+# =========================================================
+
+DAILY-Parkour:
+    type: TEXT
+    location:
+      world: world
+      x: 0.5
+      y: 82.0
+      z: 2.5
+      yaw: 0.0
+      pitch: 0.0
+    visibility_distance: 50
+    visibility: ALL
+    persistent: true
+    scale_x: 1.2
+    scale_y: 1.2
+    scale_z: 1.2
+    translation_x: 0.0
+    translation_y: 0.0
+    translation_z: 0.0
+    shadow_radius: 0.0
+    shadow_strength: 1.0
+    billboard: fixed
+    text_shadow: true
+    see_through: false
+    text_alignment: center
+    update_text_interval: 200
+    text:
+    - '&a&lDaily Parkour &r&a(Today)'
+    - '&7Resets in: &f%dailyparkour_reset_time%'
+    - '&f'
+    - '&#e3ae2e1. &f<head:%dailyparkour_top_name_PARKOUR_1%> &f%dailyparkour_top_name_PARKOUR_1%:
+      &a%dailyparkour_top_time_PARKOUR_1%'
+    - '&#e6e2e52. &f<head:%dailyparkour_top_name_PARKOUR_2%> &f%dailyparkour_top_name_PARKOUR_2%:
+      &a%dailyparkour_top_time_PARKOUR_2%'
+    - '&#de885c3. &f<head:%dailyparkour_top_name_PARKOUR_3%> &f%dailyparkour_top_name_PARKOUR_3%:
+      &a%dailyparkour_top_time_PARKOUR_3%'
+    - '&74. &f<head:%dailyparkour_top_name_PARKOUR_4%> &f%dailyparkour_top_name_PARKOUR_4%:
+      &a%dailyparkour_top_time_PARKOUR_4%'
+    - '&75. &f<head:%dailyparkour_top_name_PARKOUR_5%> &f%dailyparkour_top_name_PARKOUR_5%:
+      &a%dailyparkour_top_time_PARKOUR_5%'
+    - '&76. &f<head:%dailyparkour_top_name_PARKOUR_6%> &f%dailyparkour_top_name_PARKOUR_6%:
+      &a%dailyparkour_top_time_PARKOUR_6%'
+    - '&77. &f<head:%dailyparkour_top_name_PARKOUR_7%> &f%dailyparkour_top_name_PARKOUR_7%:
+      &a%dailyparkour_top_time_PARKOUR_7%'
+    - '&78. &f<head:%dailyparkour_top_name_PARKOUR_8%> &f%dailyparkour_top_name_PARKOUR_8%:
+      &a%dailyparkour_top_time_PARKOUR_8%'
+    - '&79. &f<head:%dailyparkour_top_name_PARKOUR_9%> &f%dailyparkour_top_name_PARKOUR_9%:
+      &a%dailyparkour_top_time_PARKOUR_9%'
+    - '&710. &f<head:%dailyparkour_top_name_PARKOUR_10%> &f%dailyparkour_top_name_PARKOUR_10%:
+      &a%dailyparkour_top_time_PARKOUR_10%'
+    - '&f'
+    - '&a%dailyparkour_my_position_PARKOUR%. &f<head:%player_name%> &f%player_name%:
+      &a%dailyparkour_my_time_PARKOUR%'
+
+DAILY-Dropper:
+    type: TEXT
+    location:
+      world: world
+      x: 0.5
+      y: 82.0
+      z: -1.5
+      yaw: 0.0
+      pitch: 0.0
+    visibility_distance: 50
+    visibility: ALL
+    persistent: true
+    scale_x: 1.2
+    scale_y: 1.2
+    scale_z: 1.2
+    translation_x: 0.0
+    translation_y: 0.0
+    translation_z: 0.0
+    shadow_radius: 0.0
+    shadow_strength: 1.0
+    billboard: fixed
+    text_shadow: true
+    see_through: false
+    text_alignment: center
+    update_text_interval: 200
+    text:
+    - '&b&lDaily Dropper &r&b(Today)'
+    - '&7Resets in: &f%dailyparkour_reset_time%'
+    - '&f'
+    - '&#e3ae2e1. &f<head:%dailyparkour_top_name_DROPPER_1%> &f%dailyparkour_top_name_DROPPER_1%:
+      &a%dailyparkour_top_time_DROPPER_1% &8(%dailyparkour_top_fails_DROPPER_1% fails)'
+    - '&#e6e2e52. &f<head:%dailyparkour_top_name_DROPPER_2%> &f%dailyparkour_top_name_DROPPER_2%:
+      &a%dailyparkour_top_time_DROPPER_2% &8(%dailyparkour_top_fails_DROPPER_2% fails)'
+    - '&#de885c3. &f<head:%dailyparkour_top_name_DROPPER_3%> &f%dailyparkour_top_name_DROPPER_3%:
+      &a%dailyparkour_top_time_DROPPER_3% &8(%dailyparkour_top_fails_DROPPER_3% fails)'
+    - '&74. &f<head:%dailyparkour_top_name_DROPPER_4%> &f%dailyparkour_top_name_DROPPER_4%:
+      &a%dailyparkour_top_time_DROPPER_4% &8(%dailyparkour_top_fails_DROPPER_4% fails)'
+    - '&75. &f<head:%dailyparkour_top_name_DROPPER_5%> &f%dailyparkour_top_name_DROPPER_5%:
+      &a%dailyparkour_top_time_DROPPER_5% &8(%dailyparkour_top_fails_DROPPER_5% fails)'
+    - '&76. &f<head:%dailyparkour_top_name_DROPPER_6%> &f%dailyparkour_top_name_DROPPER_6%:
+      &a%dailyparkour_top_time_DROPPER_6% &8(%dailyparkour_top_fails_DROPPER_6% fails)'
+    - '&77. &f<head:%dailyparkour_top_name_DROPPER_7%> &f%dailyparkour_top_name_DROPPER_7%:
+      &a%dailyparkour_top_time_DROPPER_7% &8(%dailyparkour_top_fails_DROPPER_7% fails)'
+    - '&78. &f<head:%dailyparkour_top_name_DROPPER_8%> &f%dailyparkour_top_name_DROPPER_8%:
+      &a%dailyparkour_top_time_DROPPER_8% &8(%dailyparkour_top_fails_DROPPER_8% fails)'
+    - '&79. &f<head:%dailyparkour_top_name_DROPPER_9%> &f%dailyparkour_top_name_DROPPER_9%:
+      &a%dailyparkour_top_time_DROPPER_9% &8(%dailyparkour_top_fails_DROPPER_9% fails)'
+    - '&710. &f<head:%dailyparkour_top_name_DROPPER_10%> &f%dailyparkour_top_name_DROPPER_10%:
+      &a%dailyparkour_top_time_DROPPER_10% &8(%dailyparkour_top_fails_DROPPER_10% fails)'
+    - '&f'
+    - '&b%dailyparkour_my_position_DROPPER%. &f<head:%player_name%> &f%player_name%:
+      &b%dailyparkour_my_time_DROPPER%'
